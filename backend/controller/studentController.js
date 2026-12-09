@@ -297,9 +297,10 @@ export const loginStudent = async (req, res) => {
     );
 
     // Store token in HttpOnly cookie
-    res.cookie("token", token){
-      httpOnly
-    }
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production"
+    });
 
     res.json({
       success: true,

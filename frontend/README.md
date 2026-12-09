@@ -1,5 +1,13 @@
 # React + Vite
 
+## API configuration
+
+The frontend uses `VITE_API_BASE_URL` as the API base URL, including `/api`.
+If it is not set, local development uses `http://localhost:5000/api`.
+For a deployed frontend, set it to the deployed backend URL (for example,
+`https://your-backend.example.com/api`). Configure the backend's `CLIENT_URL`
+to the frontend's origin so registration requests are allowed by CORS.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

@@ -1,3 +1,4 @@
+
 import "dotenv/config";
 import express from 'express';
 import helmet from 'helmet';
@@ -27,6 +28,14 @@ app.use(helmet());
 
 // Read cookies before handling routes
 app.use(cookieParser());
+
+// ADDED: Home route
+app.get("/", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Backend server is running successfully!"
+    });
+});
 
 app.use("/api/ai", aiRouter);
 

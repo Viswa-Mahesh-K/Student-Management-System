@@ -56,6 +56,13 @@ export const loginStudent =async (student) =>{
     return response.data;
 };
 
+export const logoutStudent = async () => {
+    const response = await axios.post(`${API_URL}/logout`, {}, {
+        withCredentials: true
+    });
+    return response.data;
+};
+
 //get student profile
 export const getProfile = async () => {
     const response = await axios.get(`${API_URL}/profile`,

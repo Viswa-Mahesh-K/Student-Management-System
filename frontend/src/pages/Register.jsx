@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { registerStudent } from "../services/StudentApi";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   Building2,
@@ -11,6 +12,7 @@ import {
 } from "lucide-react";
 
 function Register() {
+  const navigate = useNavigate();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -40,18 +42,12 @@ function Register() {
 
     try {
       await registerStudent(form);
-
-      setStatus({
-        type: "success",
-        message: "Student registered successfully.",
-      });
-
-      setForm({
-        name: "",
-        email: "",
-        department: "",
-        age: "",
-        password: "",
+      navigate("/login", {
+        replace: true,
+        state: {
+          email: form.email,
+          message: "Your account is ready. Sign in to continue to your dashboard.",
+        },
       });
     } catch (error) {
       setStatus({
@@ -269,7 +265,10 @@ function Register() {
         {/* Footer */}
 
         <p className="mt-7 text-center text-sm text-slate-400">
-          Your information is used to set up your student profile.
+          Already have an account?{" "}
+          <Link to="/login" className="font-semibold text-teal-800 hover:text-teal-950">
+            Sign in
+          </Link>
         </p>
 
       </div>

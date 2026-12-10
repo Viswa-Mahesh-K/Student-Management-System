@@ -3,14 +3,13 @@
 ## API configuration
 
 The frontend uses `VITE_API_BASE_URL` as the API base URL, including `/api`.
-If it is not set, local development uses `http://localhost:5000/api`, while a
-production build uses `/api` (for a same-origin API or reverse proxy). For a
-separately deployed backend, set `VITE_API_BASE_URL` in the frontend hosting
-environment to its URL including `/api` (for example,
-`https://your-backend.example.com/api`) and rebuild/redeploy the frontend.
-Set the backend's `CLIENT_URL` to the frontend's origin so requests with
-credentials are allowed by CORS, and set `NODE_ENV=production` on the backend
-so auth cookies work across HTTPS domains.
+If it is not set, local development uses `http://localhost:5000/api` and
+production uses `/api`. The Vercel configuration proxies `/api/*` to the
+deployed Render backend and rewrites frontend routes to `index.html`; update
+`vercel.json` if the backend host changes. Leave `VITE_API_BASE_URL` unset for
+this proxy setup. If calling a separately hosted API directly instead, set
+that variable in the frontend hosting environment and configure backend CORS
+for the frontend origin.
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

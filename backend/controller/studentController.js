@@ -4,6 +4,12 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import logger from "../utils/logger.js";
 
+const authCookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
+};
+
 // GET all students
 export const getStudents = async (req, res, next) => {
   try {
@@ -297,10 +303,7 @@ export const loginStudent = async (req, res) => {
     );
 
     // Store token in HttpOnly cookie
-    res.cookie("token", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production"
-    });
+    res.cookie("token", token, authCookieOptions);
 
     res.json({
       success: true,
@@ -324,10 +327,7 @@ export const loginStudent = async (req, res) => {
 // STUDENT LOGOUT
 export const logoutStudent = (req, res) => {
 
-  res.clearCookie("token", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production"
-  });
+  res.clearCookie("token", authCookieOptions);
 
   logger.info("Student logged out successfully", {
     studentId: req.user?.id

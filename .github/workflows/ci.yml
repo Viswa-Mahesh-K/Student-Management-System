@@ -16,8 +16,8 @@ jobs:
 
        defaults:
           run:
-            workind-directory: frontend
-  steps:
+            working-directory: frontend
+       steps:
             - name: Get project code
               uses: actions/checkout@v4
 

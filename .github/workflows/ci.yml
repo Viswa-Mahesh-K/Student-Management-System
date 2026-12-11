@@ -3,10 +3,10 @@ name : PulseWorks AI CI
 on:
   push:
      branches: 
-         -main
+         - main
   pull_request:
     branches:
-         -main
+         - main
   
 jobs:
   # 1. Frontend build
@@ -16,8 +16,8 @@ jobs:
 
        defaults:
           run:
-            working-directory: frontend
-       steps:
+            workind-directory: frontend
+          steps:
             - name: Get project code
               uses: actions/checkout@v4
 
@@ -34,5 +34,5 @@ jobs:
             - name: Build frontend
               run: npm run build
               env:
-                VITE_API_URL:  https://mern-backend-cpag.onrender.com
-                VITE_SOCKET_URL:  https://mern-backend-cpag.onrender.com
+                VITE_API_URL: https://pulsework-backend-e1gc.onrender.com
+                VITE_SOCKET_URL: https://pulsework-backend-e1gc.onrender.com
